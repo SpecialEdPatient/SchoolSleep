@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restday - Student Sleep Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Restday home">
+          <span class="brand-mark"><span></span></span>
+          <span>Restday</span>
+        </a>
+
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" data-view="today">
+            <svg viewBox="0 0 24 24"><path d="M12 21V10M12 10c-4 0-7-2-7-6 4 0 7 2 7 6ZM12 14c4 0 7-2 7-6-4 0-7 2-7 6Z"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-view="schedule">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Schedule</span>
+          </button>
+          <button class="nav-item" data-view="assignments">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
+            <span>Assignments</span>
+          </button>
+          <button class="nav-item" data-view="stats">
+            <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            <span>Stats</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="streak-card">
+            <div class="flame">
+              <svg viewBox="0 0 24 24"><path d="M13.5 2.5c.5 4-2.5 5.5-2.5 8.5 0 1.5 1 2.5 2.5 2.5 2 0 3.5-1.5 3.5-4 2.5 2 4 4.5 4 7a9 9 0 0 1-18 0c0-4 2-7 6-10-.2 3 1 4 1 4 1-2 2-4 3.5-8Z"/></svg>
+            </div>
+            <div>
+              <strong><span id="streakDays">0</span> <span id="streakUnit">days</span> streak</strong>
+              <span>Keep it going!</span>
+            </div>
+          </div>
+          <button class="profile" id="profileButton">
+            <span class="avatar">AM</span>
+            <span class="profile-copy"><strong>Alex Morgan</strong><small>Student</small></span>
+            <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">TUESDAY, OCTOBER 14</p>
+            <h1>Good evening, Alex</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="account-button" id="accountButton">Create account</button>
+            <button class="icon-button" id="notificationButton" aria-label="Notifications">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </button>
+          </div>
+        </header>
+
+        <section class="dashboard page-view" id="todayView" data-page="today">
+          <div class="hero-card">
+            <div class="sleep-status">
+              <div class="moon-icon">
+                <svg viewBox="0 0 24 24"><path d="M20 15.3A9 9 0 0 1 8.7 4a9 9 0 1 0 11.3 11.3Z"/></svg>
+              </div>
+              <div>
+                <p>TONIGHT'S WIND-DOWN</p>
+                <h2><span id="heroCountdown">2h 18m</span> until bed</h2>
+              </div>
+            </div>
+            <div class="bedtime">
+              <span>Bedtime</span>
+              <strong id="bedtimeValue">10:30 PM</strong>
+            </div>
+            <button class="primary-button" id="editBedtime">Edit bedtime</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card sleep-score">
+              <div class="stat-heading">
+                <span>Sleep score</span>
+                <button class="more-button" aria-label="Sleep score details">•••</button>
+              </div>
+              <div class="score-row">
+                <div class="score-ring"><span>86</span></div>
+                <div class="score-copy">
+                  <strong>Great</strong>
+                  <p><span>↑ 4</span> from last week</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="stat-card homework-card">
+              <div class="stat-heading">
+                <span>Homework plan</span>
+                <button class="text-button" id="addAssignmentButton">+ Add</button>
+              </div>
+              <div class="assignment-progress">
+                <div class="progress-ring" id="progressRing"><span id="completedCount">2</span><small>/4</small></div>
+                <div>
+                  <strong id="assignmentStatus">You're nearly done</strong>
+                  <p><span id="remainingCount">2</span> tasks left</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="lower-grid">
+            <article class="panel homework-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-kicker">FOR FOCUS</p>
+                  <h3>Homework before distractions</h3>
+                </div>
+                <button class="switch active" id="focusSwitch" role="switch" aria-checked="true"><span></span></button>
+              </div>
+              <div class="assignment-list" id="assignmentList"></div>
+            </article>
+
+            <article class="panel winddown-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-kicker">YOUR ROUTINE</p>
+                  <h3>Wind-down</h3>
+                </div>
+                <span class="routine-time">Starts 9:45 PM</span>
+              </div>
+              <div class="routine-list">
+                <div class="routine-item">
+                  <span class="routine-dot purple"></span>
+                  <div><strong>Put devices away</strong><small>9:45 PM</small></div>
+                  <button class="check-button" aria-label="Mark devices away complete"></button>
+                </div>
+                <div class="routine-item">
+                  <span class="routine-dot peach"></span>
+                  <div><strong>Read or journal</strong><small>10:00 PM</small></div>
+                  <button class="check-button" aria-label="Mark reading complete"></button>
+                </div>
+                <div class="routine-item">
+                  <span class="routine-dot blue"></span>
+                  <div><strong>Lights out</strong><small>10:30 PM</small></div>
+                  <button class="check-button" aria-label="Mark lights out complete"></button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-view page-content hidden" id="assignmentsView" data-page="assignments" aria-hidden="true">
+          <div class="page-title">
+            <div>
+              <p class="eyebrow">KEEP IT ALL IN VIEW</p>
+              <h2>Upcoming assignments</h2>
+              <p class="page-description">Every assignment, organized by its due date.</p>
+            </div>
+            <button class="primary-button action-button" id="addCalendarAssignmentButton">+ Add assignment</button>
+          </div>
+          <div class="panel assignments-calendar">
+            <div class="device-panel-heading">
+              <div>
+                <p class="section-kicker">DUE DATES</p>
+                <h3>Your assignment calendar</h3>
+              </div>
+            </div>
+            <div id="upcomingAssignmentList" class="upcoming-assignment-list"></div>
+            <div id="emptyAssignments" class="empty-state hidden">
+              <span class="empty-calendar">✓</span>
+              <strong>You're all caught up</strong>
+              <p>No assignments on your calendar yet. Add one to get started.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-view page-content hidden" id="scheduleView" data-page="schedule" aria-hidden="true">
+          <div class="page-title">
+            <div>
+              <p class="eyebrow">YOUR EVENING PLAN</p>
+              <h2>Device shut-off times</h2>
+              <p class="page-description">Choose when each device should be put away for the night.</p>
+            </div>
+            <button class="primary-button action-button" id="addDeviceButton">+ Add device</button>
+          </div>
+          <div class="panel device-panel">
+            <div class="device-panel-heading">
+              <div>
+                <p class="section-kicker">DEVICE SCHEDULE</p>
+                <h3>Tonight's timers</h3>
+              </div>
+              <span class="prototype-tag">PROTOTYPE</span>
+            </div>
+            <div id="deviceList" class="device-list"></div>
+            <p class="prototype-note">These are reminders only. Restday doesn't connect to or shut off your actual devices.</p>
+          </div>
+        </section>
+
+        <section class="page-view page-content hidden" id="statsView" data-page="stats" aria-hidden="true">
+          <div class="page-title">
+            <div>
+              <p class="eyebrow">YOUR PROGRESS</p>
+              <h2>Sleep & homework streak</h2>
+              <p class="page-description">A streak day counts when you finish today's homework and get to bed on time.</p>
+            </div>
+          </div>
+          <div class="panel streak-panel">
+            <div class="streak-illustration">
+              <div class="flame large-flame">
+                <svg viewBox="0 0 24 24"><path d="M13.5 2.5c.5 4-2.5 5.5-2.5 8.5 0 1.5 1 2.5 2.5 2.5 2 0 3.5-1.5 3.5-4 2.5 2 4 4.5 4 7a9 9 0 0 1-18 0c0-4 2-7 6-10-.2 3 1 4 1 4 1-2 2-4 3.5-8Z"/></svg>
+              </div>
+              <div>
+                <p class="section-kicker">CONSECUTIVE SUCCESSFUL DAYS</p>
+                <h3><span id="statsStreak">0</span> <span id="statsDayLabel">days</span></h3>
+                <p class="streak-caption" id="streakCaption">Your streak starts when you complete both goals today.</p>
+              </div>
+            </div>
+            <div class="daily-goals">
+              <div class="daily-goal">
+                <span class="goal-icon homework-icon">✓</span>
+                <div><strong>Finish homework</strong><small id="homeworkGoalStatus">Not completed yet</small></div>
+                <span class="goal-state" id="homeworkGoalState">In progress</span>
+              </div>
+              <div class="daily-goal">
+                <span class="goal-icon bedtime-icon">☾</span>
+                <div><strong>Bedtime by <span id="statsBedtime">10:30 PM</span></strong><small id="bedtimeGoalStatus">Mark lights out in your routine</small></div>
+                <span class="goal-state" id="bedtimeGoalState">Waiting</span>
+              </div>
+            </div>
+          </div>
+          <p class="prototype-note stats-note">Streaks are saved on this device and update as you complete today's goals.</p>
+        </section>
+
+        <section class="page-view page-content hidden" id="accountView" data-page="account" aria-hidden="true">
+          <div class="auth-layout">
+            <div class="auth-welcome">
+              <a class="brand auth-brand" href="#" aria-label="Restday home">
+                <span class="brand-mark"><span></span></span>
+                <span>Restday</span>
+              </a>
+              <p class="section-kicker">A LITTLE MORE REST, EVERY DAY</p>
+              <h2>Make room for better nights.</h2>
+              <p>Keep your homework plan, wind-down routine, and sleep goals together in one calm place.</p>
+              <div class="auth-benefit"><span>✓</span> Build a routine that works for you</div>
+              <div class="auth-benefit"><span>✓</span> Keep your evening plan in sight</div>
+              <button class="back-button" id="backToDashboard">← Back to dashboard</button>
+            </div>
+
+            <div class="auth-card">
+              <div class="auth-tabs" role="tablist" aria-label="Account options">
+                <button class="auth-tab" id="signInTab" type="button" role="tab" aria-selected="false">Sign in</button>
+                <button class="auth-tab active" id="createAccountTab" type="button" role="tab" aria-selected="true">Create account</button>
+              </div>
+              <div class="auth-heading">
+                <p class="section-kicker" id="authKicker">YOUR RESTDAY STARTS HERE</p>
+                <h2 id="authTitle">Create your account</h2>
+                <p id="authDescription">Sign up to start building healthier evenings.</p>
+              </div>
+              <form id="accountForm" class="auth-form">
+                <label id="nameField">
+                  Your name
+                  <input id="accountName" type="text" placeholder="Alex Morgan" autocomplete="name" />
+                </label>
+                <label>
+                  Email address
+                  <input id="accountEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+                </label>
+                <label>
+                  Password
+                  <input id="accountPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required />
+                </label>
+                <button class="primary-button auth-submit" id="authSubmit" type="submit">Create account</button>
+              </form>
+              <p class="auth-prototype-note">Prototype only: your details won't be saved or sent anywhere.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="assignmentModal">
+      <form method="dialog" id="assignmentForm">
+        <div class="modal-heading">
+          <div>
+            <p class="section-kicker">NEW TASK</p>
+            <h3>Add assignment</h3>
+          </div>
+          <button class="modal-close" type="button" aria-label="Close">×</button>
+        </div>
+        <label>
+          Assignment name
+          <input id="assignmentName" type="text" placeholder="e.g. Science worksheet" required />
+        </label>
+        <div class="form-row">
+          <label>
+            Due date
+            <input id="assignmentDate" type="date" required />
+          </label>
+          <label>
+            Due time
+            <input id="assignmentTime" type="time" value="21:00" required />
+          </label>
+        </div>
+        <div class="form-row single-field">
+          <label>
+            Subject
+            <select id="assignmentSubject">
+              <option>Homework</option>
+              <option>Science</option>
+              <option>Math</option>
+              <option>English</option>
+              <option>History</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary-button modal-submit" value="default">Add assignment</button>
+      </form>
+    </dialog>
+
+    <dialog id="bedtimeModal">
+      <form method="dialog" id="bedtimeForm">
+        <div class="modal-heading">
+          <div>
+            <p class="section-kicker">SLEEP SCHEDULE</p>
+            <h3>Edit bedtime</h3>
+          </div>
+          <button class="modal-close" type="button" aria-label="Close">×</button>
+        </div>
+        <label>
+          Bedtime
+          <input id="bedtimeInput" type="time" value="22:30" required />
+        </label>
+        <button class="primary-button modal-submit" value="default">Save bedtime</button>
+      </form>
+    </dialog>
+
+    <dialog id="deviceModal">
+      <form method="dialog" id="deviceForm">
+        <div class="modal-heading">
+          <div>
+            <p class="section-kicker">DEVICE TIMER</p>
+            <h3>Add a device</h3>
+          </div>
+          <button class="modal-close" type="button" aria-label="Close">×</button>
+        </div>
+        <label>
+          Device name
+          <input id="deviceName" type="text" placeholder="e.g. Game console" required />
+        </label>
+        <label>
+          Put away at
+          <input id="deviceTime" type="time" value="21:30" required />
+        </label>
+        <button class="primary-button modal-submit" value="default">Add device</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
