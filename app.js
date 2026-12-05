@@ -12,14 +12,19 @@ const defaultDevices = [
 ];
 
 const todayKey = getDateKey(new Date());
-let assignments = JSON.parse(localStorage.getItem("restdayAssignments") || "null") || defaultAssignments;
+function getStoredItem(key) {
+  const currentValue = localStorage.getItem(`schoolsleep${key}`);
+  return currentValue === null ? localStorage.getItem(`restday${key}`) : currentValue;
+}
+
+let assignments = JSON.parse(getStoredItem("Assignments") || "null") || defaultAssignments;
 assignments = assignments.map((assignment) => ({
   ...assignment,
   dueDate: assignment.dueDate || todayKey
 }));
-let bedtime = localStorage.getItem("restdayBedtime") || "22:30";
-let devices = JSON.parse(localStorage.getItem("restdayDevices") || "null") || defaultDevices;
-let progress = JSON.parse(localStorage.getItem("restdayProgress") || "{}");
+let bedtime = getStoredItem("Bedtime") || "22:30";
+let devices = JSON.parse(getStoredItem("Devices") || "null") || defaultDevices;
+let progress = JSON.parse(getStoredItem("Progress") || "{}");
 
 const assignmentList = document.getElementById("assignmentList");
 const completedCount = document.getElementById("completedCount");
@@ -41,10 +46,10 @@ function getTodayProgress() {
 }
 
 function save() {
-  localStorage.setItem("restdayAssignments", JSON.stringify(assignments));
-  localStorage.setItem("restdayBedtime", bedtime);
-  localStorage.setItem("restdayDevices", JSON.stringify(devices));
-  localStorage.setItem("restdayProgress", JSON.stringify(progress));
+  localStorage.setItem("schoolsleepAssignments", JSON.stringify(assignments));
+  localStorage.setItem("schoolsleepBedtime", bedtime);
+  localStorage.setItem("schoolsleepDevices", JSON.stringify(devices));
+  localStorage.setItem("schoolsleepProgress", JSON.stringify(progress));
 }
 
 function formatTime(time) {
@@ -263,8 +268,8 @@ function setAuthMode(mode) {
   document.getElementById("accountName").required = isSignup;
   document.getElementById("accountPassword").minLength = isSignup ? 8 : 1;
   document.getElementById("accountPassword").autocomplete = isSignup ? "new-password" : "current-password";
-  document.getElementById("authKicker").textContent = isSignup ? "YOUR RESTDAY STARTS HERE" : "WELCOME BACK";
-  document.getElementById("authTitle").textContent = isSignup ? "Create your account" : "Sign in to Restday";
+  document.getElementById("authKicker").textContent = isSignup ? "YOUR SCHOOLSLEEP STARTS HERE" : "WELCOME BACK";
+  document.getElementById("authTitle").textContent = isSignup ? "Create your account" : "Sign in to SchoolSleep";
   document.getElementById("authDescription").textContent = isSignup
     ? "Sign up to start building healthier evenings."
     : "Pick up where you left off with your evening plan.";
